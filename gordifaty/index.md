@@ -23,7 +23,11 @@ Todos los datos se guardan en una base de datos local (SQLite) dentro de tu tel�
 Estos datos no salen del teléfono. No los vemos ni los recibimos.
 
 ## 3. Conexión a internet
-La única conexión a internet es la descarga única del modelo de reconocimiento de alimentos, de unos 1,5 GB. Se realiza por HTTPS desde huggingface.co. Durante esa descarga, el servidor de huggingface.co recibe la dirección IP de tu teléfono, como ocurre con cualquier descarga. Después de la descarga, la app funciona sin conexión.
+Hay dos usos de internet:
+- Descarga única del modelo de reconocimiento de alimentos, de unos 1,5 GB, por HTTPS desde huggingface.co. Durante esa descarga, el servidor de huggingface.co recibe la dirección IP de tu teléfono, como ocurre con cualquier descarga.
+- Comprobación de actualizaciones de Google Play. Al abrir la app y al volver a ella, la app pide a Google Play si hay una versión nueva. Esa comprobación la hace Google Play en tu teléfono. GordiFaty no envía a su desarrollador ningún dato de la app en ella.
+
+Después de la descarga del modelo, el reconocimiento funciona sin conexión.
 
 No usamos inteligencia artificial en la nube: el reconocimiento se hace en tu teléfono.
 
@@ -38,7 +42,7 @@ No usamos inteligencia artificial en la nube: el reconocimiento se hace en tu te
 - Cámara: para fotografiar tus platos.
 - Fotos del teléfono (READ_EXTERNAL_STORAGE, solo Android 12 o anterior): para elegir una foto que ya tengas. El selector de fotos del sistema no pide este permiso.
 - Notificaciones: para el recordatorio local de peso.
-- Internet: solo para la descarga única del modelo.
+- Internet: para la descarga única del modelo y para la comprobación de actualizaciones de Google Play.
 
 ## 6. Copias de seguridad
 La copia de seguridad automática de Android está desactivada para la app (allowBackup=false). Tus datos no se suben a Google Drive ni a otro sitio por esa vía.
